@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { ScooterIllustration } from "./illustrations";
+export default function DiagnosisBanner(){return <section className="grid items-center gap-6 rounded-[24px] bg-sand p-6 md:grid-cols-[1.15fr_1fr] lg:p-10"><div><p className="text-xs font-semibold tracking-wide text-ink">SMART MOTORCYCLE CARE</p><h2 className="mt-3 text-2xl font-extrabold tracking-tight text-ink lg:text-3xl">Kenali Motormu, Rawat Lebih Baik.</h2><p className="mt-3 text-body">Identifikasi gejala kerusakan dan temukan solusi yang sesuai dengan motormu.</p><Link href="/diagnosis" className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-ink hover:bg-brand-dark">Mulai Diagnosis <ArrowRight size={16}/></Link></div><div className="h-44 sm:h-52"><ScooterIllustration hero/></div></section>}
