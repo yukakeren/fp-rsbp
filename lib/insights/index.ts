@@ -1,7 +1,7 @@
 import neo4j from "neo4j-driver";
 import type { InsightId } from "@/types/insights";
-import { Q01_FAILURE_RISK } from "./q01-failure-risk";
-import { Q02_REPAIR_BUDGET } from "./q02-repair-budget";
+import { Q01_FAILURE_RISK, Q01_FAILURE_RISK_GRAPH } from "./q01-failure-risk";
+import { Q02_REPAIR_BUDGET, Q02_REPAIR_BUDGET_GRAPH } from "./q02-repair-budget";
 import { Q03_CHEAPEST_WORKSHOP } from "./q03-cheapest-workshop";
 import { Q04_PARTS_PRIORITY } from "./q04-parts-priority";
 import { Q05_DEGREE_CENTRALITY } from "./q05-degree-centrality";
@@ -38,9 +38,29 @@ export function prepareInsight(body: unknown) {
   };
   const section = (id: string, title: string, cypher: string) => ({ id, title, cypher });
   const make = (queryId: InsightId, params: Record<string, unknown>, sections: ReturnType<typeof section>[]) => ({ queryId, params, sections });
+  const graphRequested = () => {
+    if (p.view !== undefined && p.view !== "table" && p.view !== "graph") fail("Tampilan kueri tidak valid.");
+    return p.view === "graph";
+  };
   switch (b.queryId) {
-    case "Q01": return make("Q01", { faultId: fault() }, [section("Q01", "Potensi kerusakan lanjutan", Q01_FAILURE_RISK)]);
-    case "Q02": return make("Q02", { motorId: motor(), symptomIds: symptoms(), budget: neo4j.int(integer(p.budget, 0, 1000000000, "Anggaran")) }, [section("Q02", "Alternatif perbaikan", Q02_REPAIR_BUDGET)]);
+    case "Q01": {
+      const params = { faultId: fault() };
+      if (graphRequested()) {
+        return make("Q01", params, [section("Q01.2", "Potensi kerusakan lanjutan dengan vRelationship", Q01_FAILURE_RISK_GRAPH)]);
+      }
+      return make("Q01", params, [section("Q01", "Potensi kerusakan lanjutan", Q01_FAILURE_RISK)]);
+    }
+    case "Q02": {
+      const params = {
+        motorId: motor(),
+        symptomIds: symptoms(),
+        budget: neo4j.int(integer(p.budget, 0, 1000000000, "Anggaran")),
+      };
+      if (graphRequested()) {
+        return make("Q02", params, [section("Q02.2", "Alternatif perbaikan sesuai anggaran dengan vRelationship", Q02_REPAIR_BUDGET_GRAPH)]);
+      }
+      return make("Q02", params, [section("Q02", "Alternatif perbaikan", Q02_REPAIR_BUDGET)]);
+    }
     case "Q03": {
       const city = p.city ?? "Surabaya";
       if (typeof city !== "string" || !city.trim() || city.length > 100) fail("Kota tidak valid.");

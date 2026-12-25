@@ -51,7 +51,7 @@ export default function LatestDiagnosisCard({
           {/* Navigasi estimasi biaya */}
           <Link
             href={`/cost-estimation?${params}`}
-            className="mt-auto rounded-full bg-brand px-5 py-3 text-center text-sm font-semibold text-ink"
+            className="mt-auto rounded-lg bg-brand px-5 py-3 text-center text-sm font-semibold text-white"
           >
             Lihat Estimasi Biaya
           </Link>
@@ -87,7 +87,7 @@ export default function LatestDiagnosisCard({
 
           <Link
             href="/diagnosis"
-            className="mt-6 self-start rounded-full border border-brand px-5 py-3 text-sm font-semibold text-ink"
+            className="mt-6 self-start rounded-lg border border-brand px-5 py-3 text-sm font-semibold text-ink"
           >
             Mulai Diagnosis
           </Link>

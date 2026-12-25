@@ -1,1 +1,8 @@
-export default function WelcomeSection(){return <header><h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Halo, Pengendara! <span aria-hidden="true">👋</span></h1><p className="mt-2 text-body">Siap menjaga motormu tetap dalam kondisi terbaik?</p></header>}
+export default function WelcomeSection() {
+  return (
+    <header>
+      <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-5xl">Beranda</h1>
+      <p className="mt-3 text-body">Lihat kondisi motor, hasil diagnosis terakhir, dan jadwal perawatanmu.</p>
+    </header>
+  );
+}

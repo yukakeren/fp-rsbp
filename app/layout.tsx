@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={`${jakarta.variable} ${caveat.variable}`}>
-      <body className="bg-cream font-sans text-body antialiased">{children}</body>
+      <body className="flex min-h-dvh flex-col bg-cream font-sans text-body antialiased">{children}</body>
     </html>
   );
 }

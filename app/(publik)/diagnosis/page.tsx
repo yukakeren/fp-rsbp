@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function DiagnosisPage() {
   return (
-    <main className="min-h-screen bg-cream">
+    <div className="bg-cream">
       <div
         className="
           mx-auto w-full max-w-[1440px]
@@ -46,6 +46,6 @@ export default function DiagnosisPage() {
           <DiagnosisWizard />
         </Suspense>
       </div>
-    </main>
+    </div>
   );
 }

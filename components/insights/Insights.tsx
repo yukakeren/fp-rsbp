@@ -1,9 +1,11 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { ArrowRight, LoaderCircle } from 'lucide-react';
+import Button from '@/components/ui/Button';
 import { runInsight } from '@/lib/insights-api';
 import type { InsightId, InsightSection } from '@/types/insights';
-import { Q01_FAILURE_RISK } from '@/lib/insights/q01-failure-risk';
-import { Q02_REPAIR_BUDGET } from '@/lib/insights/q02-repair-budget';
+import { Q01_FAILURE_RISK, Q01_FAILURE_RISK_GRAPH } from '@/lib/insights/q01-failure-risk';
+import { Q02_REPAIR_BUDGET, Q02_REPAIR_BUDGET_GRAPH } from '@/lib/insights/q02-repair-budget';
 import { Q03_CHEAPEST_WORKSHOP } from '@/lib/insights/q03-cheapest-workshop';
 import { Q04_PARTS_PRIORITY } from '@/lib/insights/q04-parts-priority';
 import { Q05_DEGREE_CENTRALITY } from '@/lib/insights/q05-degree-centrality';
@@ -21,40 +23,259 @@ const queries = [
  ['Q07','Fira','Diagnosis & Follow-up','Berdasarkan gejala yang dipilih, kerusakan yang paling mungkin dan gejala apa yang perlu ditanyakan berikutnya?',Q07_DIAGNOSIS+'\n\n// Q07B\n'+Q07_FOLLOW_UP,'Skor kecocokan bukan probabilitas; hubungan yang tidak tercatat bukan bukti ketiadaan gejala.'],
  ['Q08','Fira','Maintenance Priority','Komponen mana yang paling perlu dirawat atau diganti lebih dulu, beserta tindakan dan estimasi biaya part-nya?',Q08_MAINTENANCE_PRIORITY,'Interval kilometer reguler saja. KM 0 pada contoh adalah baseline simulasi. Harga alternatif tidak dijumlahkan; biaya jasa tidak termasuk.']
 ] as const;
-const defaults=[14250,8000,0,16000,11700,16050];
-const field='w-full rounded-xl border border-[#e8d5c3] bg-white p-3 text-sm';
+const demoHistory = ["14250", "8000", "0", "16000", "11700", "16050"];
+const maintenanceItems = [
+  "Oli mesin",
+  "Pemeriksaan V-belt",
+  "Penggantian V-belt",
+  "Kampas rem depan",
+  "Roller CVT",
+  "Filter udara",
+];
+const field = "mt-1.5 min-h-11 w-full rounded-lg border border-control bg-card px-3 py-2 text-sm text-ink";
+const label = "block text-sm font-semibold text-ink";
 
-export default function Insights(){
- const [selected,setSelected]=useState<InsightId>('Q01'); const [motor,setMotor]=useState('M01'); const [fault,setFault]=useState('K01'); const [symptoms,setSymptoms]=useState('G05, G10'); const [budget,setBudget]=useState('250000'); const [city,setCity]=useState('Surabaya'); const [limit,setLimit]=useState('8'); const [odo,setOdo]=useState('18500'); const [history,setHistory]=useState(defaults.map(String)); const [confirmed,setConfirmed]=useState<boolean[]>(Array(6).fill(false)); const [rows,setRows]=useState<InsightSection[]>([]); const [error,setError]=useState(''); const [busy,setBusy]=useState(false); const [ran,setRan]=useState(false);
- const q=queries.find(x=>x[0]===selected)!; const motorNeeded=['Q02','Q03','Q05','Q07','Q08'].includes(selected); const symptomNeeded=['Q02','Q03','Q07'].includes(selected);
- async function run(){setBusy(true);setError('');setRows([]);setRan(false);try{const params:Record<string,unknown>={}; if(motorNeeded)params.motorId=motor||null; if(selected==='Q01'||selected==='Q06')params.faultId=fault.trim()||null; if(symptomNeeded)params.symptomIds=symptoms.toUpperCase().split(/[\s,]+/).filter(Boolean); if(selected==='Q02')params.budget=Number(budget); if(selected==='Q03')params.city=city; if(selected==='Q04')params.limit=Number(limit); if(selected==='Q08'){params.odometer=Number(odo); const ids=history.map((_,i)=>`JP-${motor}-0${i+1}`); params.history=history.flatMap((v,i)=>v.trim()===''?[]:[{jadwalId:ids[i],km:Number(v)}]);params.confirmedScheduleIds=ids.filter((_,i)=>confirmed[i]);} const result=await runInsight({queryId:selected,params});if(!result.success)throw new Error(result.message);setRows(result.data);setRan(true);}catch(e){setError(e instanceof Error?e.message:'Gagal menjalankan kueri');}finally{setBusy(false);}}
- return <main className="min-h-screen bg-[#FBF3E6] text-[#2D2A26] px-4 py-10"><div className="mx-auto max-w-7xl space-y-8"><header className="rounded-3xl bg-[#FDE3C8] p-8"><p className="text-sm font-bold tracking-widest text-[#8C4B2E]">KNOWLEDGE GRAPH ANALYTICS</p><h1 className="mt-3 text-4xl font-bold">Explore Knowledge, Discover Insights.</h1><p className="mt-3 text-[#8C4B2E]">8 vital queries · 4 anggota · Neo4j</p></header><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{queries.map(x=><button disabled={busy} key={x[0]} onClick={()=>{setSelected(x[0]);setMotor('M01');setFault(x[0]==='Q06'?'':'K01');setRows([]);setRan(false);setError('');}} className={`rounded-2xl border p-4 text-left ${selected===x[0]?'border-[#F47B20] bg-[#FFF0E0]':'border-[#e8d5c3] bg-white'}`}><p className="text-xs font-bold text-[#8C4B2E]">{x[0]} · {x[1]}</p><p className="mt-2 font-bold">{x[2]}</p></button>)}</div><section className="rounded-3xl bg-white p-6 space-y-4"><h2 className="text-2xl font-bold">{q[0]} — {q[2]}</h2><p>{q[3]}</p><p className="text-sm text-stone-600">{q[5]}</p><fieldset disabled={busy} className="grid gap-4 sm:grid-cols-2">{motorNeeded&&<label>Model motor<select className={field} value={motor} onChange={e=>{setMotor(e.target.value);setHistory(Array(6).fill(''));setConfirmed(Array(6).fill(false));}}>{selected==='Q05'&&<option value="">Semua model</option>}<option value="M01">M01 — BeAT eSP</option><option value="M02">M02 — Scoopy eSP</option><option value="M03">M03 — Vario 125</option></select></label>}{(selected==='Q01'||selected==='Q06')&&<label>ID kerusakan (K01–K23)<input className={field} value={fault} onChange={e=>setFault(e.target.value.toUpperCase())} placeholder="Kosong = semua (Q06)"/></label>}{symptomNeeded&&<label>ID gejala (pisahkan koma)<input className={field} value={symptoms} onChange={e=>setSymptoms(e.target.value)}/></label>}{selected==='Q02'&&<label>Anggaran (Rp)<input className={field} type="number" min="0" value={budget} onChange={e=>setBudget(e.target.value)}/></label>}{selected==='Q03'&&<label>Kota<input className={field} value={city} onChange={e=>setCity(e.target.value)}/></label>}{selected==='Q04'&&<label>Jumlah hasil<input className={field} type="number" min="1" max="100" value={limit} onChange={e=>setLimit(e.target.value)}/></label>}{selected==='Q08'&&<div className="sm:col-span-2 space-y-3"><label>Odometer (km)<input className={field} type="number" min="0" value={odo} onChange={e=>setOdo(e.target.value)}/></label><button type="button" className="rounded-lg border p-2" onClick={()=>{setMotor('M01');setOdo('18500');setHistory(defaults.map(String));setConfirmed(Array(6).fill(true));}}>Muat skenario simulasi M01 (jadwal dikonfirmasi untuk demo)</button><p className="text-sm">Isi KM servis terakhir dan centang hanya jadwal yang sudah dikonfirmasi. Kosong berarti belum ada riwayat.</p>{['Oli mesin','Pemeriksaan V-belt','Penggantian V-belt','Kampas rem depan','Roller CVT','Filter udara'].map((name,i)=><div key={name} className="grid gap-2 sm:grid-cols-3 items-center"><span>{name} · JP-{motor}-0{i+1}</span><input aria-label={`KM ${name}`} className={field} type="number" min="0" value={history[i]} onChange={e=>setHistory(old=>old.map((v,j)=>j===i?e.target.value:v))}/><label><input type="checkbox" checked={confirmed[i]} onChange={e=>setConfirmed(old=>old.map((v,j)=>j===i?e.target.checked:v))}/> Konfirmasi jadwal</label></div>)}</div>}</fieldset><button disabled={busy} onClick={run} className="rounded-xl bg-[#F47B20] px-6 py-3 font-bold text-white disabled:opacity-50">{busy?'Menjalankan…':'Run Query'}</button><details><summary className="cursor-pointer font-semibold">Lihat kode Cypher</summary><pre className="mt-3 overflow-auto rounded-xl bg-stone-900 p-4 text-xs text-white">{q[4]}</pre></details>{error&&<p role="alert" className="text-red-700">{error}</p>}</section>{ran && (
-  <section className="space-y-5">
-    <div>
-      <p className="text-sm font-semibold text-[#8C4B2E]">
-        QUERY RESULTS
-      </p>
+export default function Insights() {
+  const [selected, setSelected] = useState<InsightId>("Q01");
+  const [motor, setMotor] = useState("M01");
+  const [fault, setFault] = useState("K01");
+  const [showGraph, setShowGraph] = useState(false);
+  const [symptoms, setSymptoms] = useState("G05, G10");
+  const [budget, setBudget] = useState("250000");
+  const [city, setCity] = useState("Surabaya");
+  const [limit, setLimit] = useState("8");
+  const [odometer, setOdometer] = useState("18500");
+  const [history, setHistory] = useState(demoHistory);
+  const [confirmed, setConfirmed] = useState<boolean[]>(Array(6).fill(false));
+  const [sections, setSections] = useState<InsightSection[] | null>(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
 
-      <h2 className="mt-1 text-2xl font-bold">
-        Hasil Analisis — {q[0]}
-      </h2>
+  const query = queries.find(([id]) => id === selected)!;
+  const [, , title, question, cypher, interpretation] = query;
+  const graphCypher = selected === "Q01" ? Q01_FAILURE_RISK_GRAPH :
+    selected === "Q02" ? Q02_REPAIR_BUDGET_GRAPH : null;
+  const needsMotor = ["Q02", "Q03", "Q05", "Q07", "Q08"].includes(selected);
+  const needsSymptoms = ["Q02", "Q03", "Q07"].includes(selected);
+  const scheduleIds = maintenanceItems.map((_, index) => `JP-${motor}-0${index + 1}`);
 
-      <p className="mt-2 text-sm text-stone-600">
-        {q[3]}
-      </p>
+  useEffect(() => {
+    if (sections) resultHeading.current?.focus();
+  }, [sections]);
+
+  function selectQuery(id: InsightId) {
+    setSelected(id);
+    setMotor("M01");
+    setFault(id === "Q06" ? "" : "K01");
+    setShowGraph(false);
+    setSections(null);
+    setError("");
+  }
+
+  function changeMotor(value: string) {
+    setMotor(value);
+    setHistory(Array(6).fill(""));
+    setConfirmed(Array(6).fill(false));
+  }
+
+  function loadDemo() {
+    setMotor("M01");
+    setOdometer("18500");
+    setHistory(demoHistory);
+    setConfirmed(Array(6).fill(true));
+  }
+
+  async function run(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
+
+    setBusy(true);
+    setError("");
+    setSections(null);
+
+    try {
+      const params: Record<string, unknown> = {};
+      if (needsMotor) params.motorId = motor || null;
+      if (selected === "Q01" || selected === "Q06") params.faultId = fault.trim() || null;
+      if (graphCypher && showGraph) params.view = "graph";
+      if (needsSymptoms) params.symptomIds = symptoms.toUpperCase().split(/[\s,]+/).filter(Boolean);
+      if (selected === "Q02") params.budget = Number(budget);
+      if (selected === "Q03") params.city = city;
+      if (selected === "Q04") params.limit = Number(limit);
+      if (selected === "Q08") {
+        params.odometer = Number(odometer);
+        params.history = history.flatMap((value, index) => value.trim() === "" ? [] : [
+          { jadwalId: scheduleIds[index], km: Number(value) },
+        ]);
+        params.confirmedScheduleIds = scheduleIds.filter((_, index) => confirmed[index]);
+      }
+
+      const result = await runInsight({ queryId: selected, params });
+      if (!result.success) throw new Error(result.message);
+      setSections(result.data);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Gagal menjalankan kueri.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-[1200px] space-y-8 px-5 py-8 md:px-8 lg:py-12">
+      <header className="max-w-2xl">
+        <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-5xl">Knowledge Graph Insights</h1>
+        <p className="mt-3 text-base leading-relaxed text-body">
+          Jalankan kueri Neo4j MotorCare dengan parameter pilihanmu.
+        </p>
+      </header>
+
+      <div className="grid items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8">
+        <div className="lg:hidden">
+          <label htmlFor="insight-query" className={label}>Pilih kueri</label>
+          <select id="insight-query" className={field} value={selected} disabled={busy}
+            onChange={(event) => selectQuery(event.target.value as InsightId)}>
+            {queries.map(([id, , name]) => <option key={id} value={id}>{id} — {name}</option>)}
+          </select>
+        </div>
+        <nav aria-label="Daftar kueri" className="hidden min-w-0 rounded-xl border border-line bg-card lg:block">
+          <h2 className="border-b border-line px-4 py-3 text-sm font-bold text-ink">Kueri tersedia</h2>
+          <ul className="grid gap-1 p-2 sm:grid-cols-2 lg:grid-cols-1">
+            {queries.map(([id, , name]) => (
+              <li key={id}>
+                <button
+                  type="button"
+                  disabled={busy}
+                  aria-pressed={selected === id}
+                  onClick={() => selectQuery(id)}
+                  className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors disabled:opacity-70 ${
+                    selected === id ? "bg-peach font-semibold text-brand-dark" : "text-body hover:bg-sand"
+                  }`}
+                >
+                  <span className="font-mono text-xs">{id}</span>
+                  {name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="min-w-0 space-y-6">
+          <form onSubmit={run} className="overflow-hidden rounded-xl border border-line bg-card">
+            <header className="border-b border-line px-5 py-5 sm:px-6">
+              <h2 className="text-xl font-bold text-ink sm:text-2xl">{selected} — {title}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-body">{question}</p>
+            </header>
+
+            <fieldset disabled={busy} className="grid min-w-0 gap-4 px-5 py-5 sm:grid-cols-2 sm:px-6">
+              {needsMotor && (
+                <label className={label}>Model motor
+                  <select className={field} value={motor} onChange={(event) => changeMotor(event.target.value)}>
+                    {selected === "Q05" && <option value="">Semua model</option>}
+                    <option value="M01">M01 — BeAT eSP</option>
+                    <option value="M02">M02 — Scoopy eSP</option>
+                    <option value="M03">M03 — Vario 125</option>
+                  </select>
+                </label>
+              )}
+              {(selected === "Q01" || selected === "Q06") && (
+                <label className={label}>ID kerusakan
+                  <input className={field} value={fault} required={selected === "Q01"}
+                    onChange={(event) => setFault(event.target.value.toUpperCase())} placeholder="K01–K23" />
+                  {selected === "Q06" && <span className="mt-1 block text-xs font-normal text-body">Kosongkan untuk semua kerusakan.</span>}
+                </label>
+              )}
+              {needsSymptoms && (
+                <label className={label}>ID gejala
+                  <input className={field} value={symptoms} required onChange={(event) => setSymptoms(event.target.value)} />
+                  <span className="mt-1 block text-xs font-normal text-body">Pisahkan ID dengan koma.</span>
+                </label>
+              )}
+              {selected === "Q02" && (
+                <label className={label}>Anggaran (Rp)
+                  <input className={field} type="number" required min="0" max="1000000000" value={budget} onChange={(event) => setBudget(event.target.value)} />
+                </label>
+              )}
+              {graphCypher && (
+                <label className={label}>Versi kueri
+                  <select className={field} value={showGraph ? "graph" : "table"} onChange={(event) => {
+                    setShowGraph(event.target.value === "graph");
+                    setSections(null);
+                    setError("");
+                  }}>
+                    <option value="table">{selected}.1 — {selected === "Q01" ? "Tabel jalur kerusakan" : "Tabel alternatif perbaikan"}</option>
+                    <option value="graph">{selected}.2 — Graf vRelationship</option>
+                  </select>
+                </label>
+              )}
+              {selected === "Q03" && (
+                <label className={label}>Kota
+                  <input className={field} required maxLength={100} value={city} onChange={(event) => setCity(event.target.value)} />
+                </label>
+              )}
+              {selected === "Q04" && (
+                <label className={label}>Jumlah hasil
+                  <input className={field} type="number" required min="1" max="100" value={limit} onChange={(event) => setLimit(event.target.value)} />
+                </label>
+              )}
+              {selected === "Q08" && (
+                <>
+                  <label className={label}>Odometer (km)
+                    <input className={field} type="number" required min="0" max="10000000" value={odometer} onChange={(event) => setOdometer(event.target.value)} />
+                  </label>
+                  <section className="space-y-3 border-t border-line pt-4 sm:col-span-2">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <h3 className="font-bold text-ink">Riwayat servis</h3>
+                      <Button variant="outline" onClick={loadDemo}>Muat skenario simulasi M01</Button>
+                    </div>
+                    <p className="text-sm text-body">Kosongkan kilometer jika belum ada riwayat. Centang jadwal yang sudah dikonfirmasi.</p>
+                    <ul className="divide-y divide-line">
+                      {maintenanceItems.map((name, index) => (
+                        <li key={name} className="grid items-center gap-2 py-3 sm:grid-cols-[1fr_7rem_9rem] sm:gap-3">
+                          <span className="text-sm font-semibold text-ink">{name}</span>
+                          <input aria-label={`KM ${name}`} placeholder="KM terakhir" className={`${field} mt-0`} type="number" min="0" max={odometer || undefined}
+                            value={history[index]} onChange={(event) => setHistory((values) => values.map((value, i) => i === index ? event.target.value : value))} />
+                          <label className="flex min-h-10 items-center gap-2 text-sm text-body">
+                            <input type="checkbox" className="size-4 accent-brand" checked={confirmed[index]}
+                              onChange={(event) => setConfirmed((values) => values.map((value, i) => i === index ? event.target.checked : value))} />
+                            Konfirmasi jadwal
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                </>
+              )}
+            </fieldset>
+
+            <div className="border-t border-line bg-sand px-5 py-4 sm:px-6">
+              <Button type="submit" disabled={busy}>
+                {busy ? <LoaderCircle size={16} className="animate-spin" aria-hidden="true" /> : <ArrowRight size={16} aria-hidden="true" />}
+                {busy ? "Menjalankan kueri…" : "Jalankan kueri"}
+              </Button>
+              {error && <p role="alert" className="mt-3 text-sm font-semibold text-red-700">{error}</p>}
+            </div>
+          </form>
+
+          <details className="rounded-lg border border-line bg-card px-4 py-3">
+            <summary className="cursor-pointer rounded-sm text-sm font-semibold text-brand-dark">Lihat kode Cypher</summary>
+            <pre className="mt-3 overflow-auto rounded-lg bg-ink p-4 text-xs leading-relaxed text-white">{showGraph ? (graphCypher ?? cypher) : cypher}</pre>
+          </details>
+
+          {sections && (
+            <section aria-labelledby="insight-results-heading" className="space-y-4">
+              <h2 id="insight-results-heading" ref={resultHeading} tabIndex={-1} className="text-2xl font-bold tracking-tight text-ink">
+                Hasil Analisis — {selected}
+              </h2>
+              <InsightResults sections={sections} />
+              <aside className="rounded-lg border border-line bg-sand p-4">
+                <h3 className="text-sm font-semibold text-ink">Catatan Interpretasi</h3>
+                <p className="mt-1 text-sm leading-relaxed text-body">{interpretation}</p>
+              </aside>
+            </section>
+          )}
+        </div>
+      </div>
     </div>
-
-    <InsightResults sections={rows} />
-
-    <div className="rounded-xl border border-[#e8d5c3] bg-[#FFF0E0] p-4">
-      <p className="text-sm font-semibold text-[#8C4B2E]">
-        Catatan Interpretasi
-      </p>
-
-      <p className="mt-1 text-sm text-stone-600">
-        {q[5]}
-      </p>
-    </div>
-  </section>
-)}</div></main>;
+  );
 }

@@ -132,7 +132,7 @@ export default function DiagnosisOverview({
               <button
                 type="button"
                 onClick={onViewResult}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-brand-dark"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
               >
                 Lihat Hasil Diagnosis
                 <ArrowRight size={17} />
@@ -148,7 +148,7 @@ export default function DiagnosisOverview({
             <button
               type="button"
               onClick={onNewDiagnosis}
-              className="flex w-full items-center justify-center gap-2 rounded-full border border-brand px-6 py-3 text-sm font-semibold text-brand-dark transition-colors hover:bg-peach"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-brand px-6 py-3 text-sm font-semibold text-brand-dark transition-colors hover:bg-peach"
             >
               <Plus size={18} />
               Mulai Diagnosis Baru

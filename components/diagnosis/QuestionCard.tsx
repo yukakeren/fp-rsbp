@@ -42,7 +42,7 @@ export default function QuestionCard({
   return (
     <section
       className="
-        rounded-[28px] border-2 border-brand
+        rounded-xl border border-line
         bg-card p-6 sm:p-8
       "
     >
@@ -66,8 +66,8 @@ export default function QuestionCard({
       {/* Pertanyaan utama */}
       <h2
         className="
-          mt-8 text-2xl font-bold leading-snug
-          text-ink sm:text-3xl
+          mt-6 text-xl font-bold leading-snug sm:text-2xl
+          text-ink
         "
       >
         {pertanyaan}
@@ -82,20 +82,20 @@ export default function QuestionCard({
       {/* Pilihan jawaban */}
       <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Button
-          variant={jawaban === "ya" ? "primary" : "outline"}
+          variant="outline"
           onClick={() => onAnswer("ya")}
           aria-pressed={jawaban === "ya"}
-          className="min-h-12"
+          className="min-h-12 aria-pressed:border-brand aria-pressed:bg-peach aria-pressed:text-brand-dark"
         >
           <Check size={20} />
           Ya
         </Button>
 
         <Button
-          variant={jawaban === "tidak" ? "primary" : "outline"}
+          variant="outline"
           onClick={() => onAnswer("tidak")}
           aria-pressed={jawaban === "tidak"}
-          className="min-h-12"
+          className="min-h-12 aria-pressed:border-brand aria-pressed:bg-peach aria-pressed:text-brand-dark"
         >
           <X size={20} />
           Tidak
@@ -107,7 +107,7 @@ export default function QuestionCard({
           }
           onClick={() => onAnswer("tidak_yakin")}
           aria-pressed={jawaban === "tidak_yakin"}
-          className="min-h-12"
+          className="min-h-12 aria-pressed:border-brand aria-pressed:bg-peach aria-pressed:text-brand-dark"
         >
           <HelpCircle size={20} />
           Tidak Yakin

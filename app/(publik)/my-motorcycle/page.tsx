@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function MyMotorcyclePage() {
   return (
-    <main className="min-h-screen bg-cream">
-      <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+    <div className="bg-cream">
+      <div className="mx-auto w-full max-w-[1200px] px-5 py-8 md:px-8 lg:py-12">
         <MyMotorcycle />
       </div>
-    </main>
+    </div>
   );
 }

@@ -6,7 +6,6 @@ import type {
   MotorcycleProfile,
 } from "@/types/maintenance";
 
-import { MotorcycleIcon } from "./illustrations";
 
 interface MotorProfileCardProps {
   profile: MotorcycleProfile | null;
@@ -25,15 +24,8 @@ export default function MotorProfileCard({
 
       {profile ? (
         <>
-          {/* Area ilustrasi */}
-          <div className="flex h-32 items-center justify-center rounded-xl bg-sand">
-            <span className="flex h-16 w-16 items-center justify-center rounded-xl bg-card p-1.5">
-              <MotorcycleIcon />
-            </span>
-          </div>
-
           {/* Informasi motor */}
-          <h3 className="mt-4 font-semibold text-ink">
+          <h3 className="font-semibold text-ink">
             {modelName}
           </h3>
 
@@ -82,7 +74,7 @@ export default function MotorProfileCard({
 
           <Link
             href="/my-motorcycle"
-            className="mt-6 self-start rounded-full bg-brand px-5 py-3 text-sm font-semibold text-ink"
+            className="mt-6 self-start rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white"
           >
             Tambahkan Motor
           </Link>

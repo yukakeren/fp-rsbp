@@ -48,7 +48,7 @@ export default function CostEstimationWizard() {
     <section className="rounded-[28px] border border-line bg-card p-8">
       <h1 className="text-2xl font-bold text-ink">Estimasi Biaya Perbaikan</h1>
       <p className="mt-3 text-body">Lakukan diagnosis terlebih dahulu untuk mendapatkan estimasi biaya yang sesuai dengan kondisi motormu.</p>
-      <Link href="/diagnosis" className="mt-5 inline-flex rounded-full bg-brand px-6 py-3 text-sm font-semibold text-ink">Mulai Diagnosis</Link>
+      <Link href="/diagnosis" className="mt-5 inline-flex rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white">Mulai Diagnosis</Link>
     </section>
   );
   const candidates = getCostCandidates(session, motorId, faultId);
@@ -207,13 +207,13 @@ function CostWorkspace({ motorId, initialFaultId, candidateKey, fromSession }: {
         onSelect={selectRecommendation} />
       {results?.some(item => item.error) && (
         <button type="button" onClick={() => setRetry(value => value + 1)}
-          className="rounded-full border border-brand px-5 py-2 text-sm font-semibold text-ink">
+          className="rounded-lg border border-brand px-5 py-2 text-sm font-semibold text-ink">
           Muat ulang data kandidat
         </button>
       )}
       <div className="border-t border-line pt-5">
         <Link href={`/diagnosis?motor=${encodeURIComponent(motorId)}`}
-          className="inline-flex items-center gap-2 rounded-full border border-brand px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-peach">
+          className="inline-flex items-center gap-2 rounded-lg border border-brand px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-peach">
           <ArrowLeft size={17} /> Kembali ke Diagnosis
         </Link>
       </div>

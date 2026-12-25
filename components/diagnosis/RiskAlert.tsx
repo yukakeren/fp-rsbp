@@ -38,9 +38,9 @@ export default function RiskAlert({ candidates, symptomCount, details, detailErr
   if (!groups.length) return null;
 
   return (
-    <section className="rounded-[26px] bg-sand p-4 sm:p-6">
+    <section className="rounded-xl border border-line bg-card p-4 sm:p-6">
       <div className="flex items-start gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EBA044]"><TriangleAlert size={24} className="text-ink" /></div>
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-800"><TriangleAlert size={24} /></div>
         <div><h2 className="text-lg font-bold text-ink">Potensi Kerusakan Lanjutan</h2><p className="mt-1 text-sm leading-relaxed text-body">Ketahui potensi dampak setiap kandidat berdasarkan Knowledge Graph, diurutkan sesuai hasil diagnosis.</p></div>
       </div>
       {loading && <div role="status" className="mt-4 flex items-center gap-2 text-sm text-body"><LoaderCircle size={16} className="animate-spin" /> Menganalisis hubungan kerusakan...</div>}
@@ -52,16 +52,16 @@ export default function RiskAlert({ candidates, symptomCount, details, detailErr
       {partial && <p className="mt-2 text-xs text-body">Ringkasan sementara: {loaded} dari {groups.length} detail berhasil dimuat.</p>}
       <div className="mt-5 space-y-4">
         {groups.map(group => (
-          <div key={group.id} className={`rounded-2xl border bg-card p-4 sm:p-5 ${group.rank === 1 ? "border-[#EBA044]" : "border-line"}`}>
+          <div key={group.id} className={`rounded-2xl border bg-card p-4 sm:p-5 ${group.rank === 1 ? "border-amber-200" : "border-line"}`}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2"><span className="text-xs font-medium text-body">Peringkat {group.rank}</span>{group.rank === 1 && <span className="rounded-full bg-[#FDE3C8] px-2.5 py-1 text-xs font-semibold text-brand-dark">Kandidat utama</span>}</div>
+                <div className="flex flex-wrap items-center gap-2"><span className="text-xs font-medium text-body">Peringkat {group.rank}</span>{group.rank === 1 && <span className="rounded-full bg-peach px-2.5 py-1 text-xs font-semibold text-brand-dark">Kandidat utama</span>}</div>
                 <h3 className="mt-2 font-bold text-ink">{group.nama}</h3>
                 {group.detailAvailable && <p className="mt-1 text-xs text-body">{group.risks.length} jalur potensi dampak</p>}
               </div>
               <div className="shrink-0 text-right"><p className="text-xl font-bold text-brand-dark">{group.percentage}%</p><p className="text-xs text-body">Tingkat kecocokan</p></div>
             </div>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-sand"><div className="h-full rounded-full bg-[#F47B20]" style={{ width: `${Math.max(0, Math.min(100, group.percentage))}%` }} /></div>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-sand"><div className="h-full rounded-full bg-brand" style={{ width: `${Math.max(0, Math.min(100, group.percentage))}%` }} /></div>
             {!group.detailAvailable ? (
               <div className="mt-4 flex items-start gap-3 rounded-xl border border-line bg-sand/40 p-3">
                 {loading ? <LoaderCircle size={17} className="shrink-0 animate-spin" /> : group.error ? <AlertCircle size={17} className="shrink-0 text-red-600" /> : <Info size={17} className="shrink-0 text-body" />}
@@ -74,7 +74,7 @@ export default function RiskAlert({ candidates, symptomCount, details, detailErr
                 {group.risks.map((risk, riskIndex) => (
                   <details key={`${group.id}-${risk.id}-${riskIndex}`} className="group rounded-xl border border-line bg-sand/40">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl p-4 hover:bg-sand [&::-webkit-details-marker]:hidden">
-                      <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#FDE3C8] px-2.5 py-1 text-xs font-semibold text-brand-dark">Hop {risk.jumlahHop}</span><span className="text-xs text-body">{risk.jumlahHop === 1 ? "Dampak langsung" : "Dampak tidak langsung"}</span></div><h4 className="mt-2 text-sm font-bold text-ink">{risk.nama}</h4></div>
+                      <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-peach px-2.5 py-1 text-xs font-semibold text-brand-dark">Hop {risk.jumlahHop}</span><span className="text-xs text-body">{risk.jumlahHop === 1 ? "Dampak langsung" : "Dampak tidak langsung"}</span></div><h4 className="mt-2 text-sm font-bold text-ink">{risk.nama}</h4></div>
                       <ChevronDown size={18} className="shrink-0 text-body transition-transform group-open:rotate-180" />
                     </summary>
                     <div className="border-t border-line p-4">
@@ -83,8 +83,8 @@ export default function RiskAlert({ candidates, symptomCount, details, detailErr
                         const source = risk.sumber[index - 1];
                         const condition = risk.kondisi[index - 1];
                         return <div key={`${node}-${index}`}>
-                          {index > 0 && <div className="my-2 ml-4 border-l-2 border-dashed border-[#EBA044] pl-4"><ArrowDown size={16} className="mb-2 text-brand-dark" /><p className="text-xs font-semibold text-ink">Kondisi pemicu</p><p className="mt-1 text-xs leading-relaxed text-body">{condition || "Kondisi pemicu belum tersedia."}</p>{isValidSource(source) ? <a href={source} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex max-w-full items-center gap-1 break-all text-xs font-medium text-brand-dark hover:underline">Referensi: {new URL(source).hostname.replace(/^www\./, "")} <ExternalLink size={12} className="shrink-0" /></a> : <p className="mt-2 text-xs text-body">Referensi belum tersedia.</p>}</div>}
-                          <div className={`rounded-xl border p-3 ${index === 0 ? "border-line bg-card" : "border-[#EBA044]/40 bg-[#FDE3C8]/40"}`}><p className="text-xs text-body">{index === 0 ? "Kerusakan awal" : `Tahap ${index}`}</p><p className="mt-1 text-sm font-semibold text-ink">{node}</p></div>
+                          {index > 0 && <div className="my-2 ml-4 border-l-2 border-dashed border-amber-200 pl-4"><ArrowDown size={16} className="mb-2 text-brand-dark" /><p className="text-xs font-semibold text-ink">Kondisi pemicu</p><p className="mt-1 text-xs leading-relaxed text-body">{condition || "Kondisi pemicu belum tersedia."}</p>{isValidSource(source) ? <a href={source} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex max-w-full items-center gap-1 break-all text-xs font-medium text-brand-dark hover:underline">Referensi: {new URL(source).hostname.replace(/^www\./, "")} <ExternalLink size={12} className="shrink-0" /></a> : <p className="mt-2 text-xs text-body">Referensi belum tersedia.</p>}</div>}
+                          <div className={`rounded-xl border p-3 ${index === 0 ? "border-line bg-card" : "border-amber-200 bg-sand"}`}><p className="text-xs text-body">{index === 0 ? "Kerusakan awal" : `Tahap ${index}`}</p><p className="mt-1 text-sm font-semibold text-ink">{node}</p></div>
                         </div>;
                       })}
                       {risk.bukti && <div className="mt-4 rounded-xl border border-line bg-card p-3"><p className="text-xs font-semibold text-ink">Bukti hubungan terakhir</p><p className="mt-1 text-xs leading-relaxed text-body">{risk.bukti}</p></div>}

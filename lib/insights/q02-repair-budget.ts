@@ -1,4 +1,4 @@
-export const Q02_REPAIR_BUDGET = `
+const MATCH_REPAIR_ALTERNATIVES = `
 WITH $motorId AS motorId, $symptomIds AS gejalaIds,
      $budget AS budget
 MATCH (g:HondaCareData:Gejala)-[r:INDIKASI_KERUSAKAN]->
@@ -25,11 +25,33 @@ WITH k, p, gejalaCocok, rataBobot, budget,
      END AS jasa
 WITH k, p, gejalaCocok, rataBobot, budget,
      subtotalPart + jasa AS estimasiTotal
-WHERE estimasiTotal <= budget
+WHERE estimasiTotal <= budget`;
+
+export const Q02_REPAIR_BUDGET = `${MATCH_REPAIR_ALTERNATIVES}
 RETURN k.nama AS kandidat,
        p.nomor_part AS nomorPart,
        gejalaCocok,
        min(estimasiTotal) AS estimasiMinimum,
        max(estimasiTotal) AS estimasiMaksimum
 ORDER BY kandidat, nomorPart
+`;
+
+export const Q02_REPAIR_BUDGET_GRAPH = `${MATCH_REPAIR_ALTERNATIVES}
+WITH k, p, gejalaCocok, budget,
+     min(estimasiTotal) AS estimasiMinimum,
+     max(estimasiTotal) AS estimasiMaksimum
+RETURN k AS kandidat,
+       apoc.create.vRelationship(
+         k,
+         'ALTERNATIF_SESUAI_ANGGARAN',
+         {
+           gejalaCocok: gejalaCocok,
+           anggaran: budget,
+           estimasiMinimum: estimasiMinimum,
+           estimasiMaksimum: estimasiMaksimum
+         },
+         p
+       ) AS vRelationship,
+       p AS sukuCadang
+ORDER BY kandidat.nama, sukuCadang.nomor_part
 `;

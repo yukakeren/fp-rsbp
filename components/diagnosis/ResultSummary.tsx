@@ -20,6 +20,7 @@ import ResultStats from "./ResultStats";
 import FaultAccordion from "./FaultAccordion";
 import RiskAlert from "./RiskAlert";
 import SymptomPatternCard from "./SymptomPatternCard";
+import DiagnosisInsights from "./DiagnosisInsights";
 
 import {
   fetchDiagnosisDetail,
@@ -35,6 +36,7 @@ import type {
 interface ResultSummaryProps {
   motor: Motor;
   symptomCount: number;
+  symptomIds?: string[];
   items: KandidatKerusakan[];
   loading?: boolean;
   error?: string | null;
@@ -52,6 +54,7 @@ interface DetailState {
 export default function ResultSummary({
   motor,
   symptomCount,
+  symptomIds,
   items,
   loading = false,
   error = null,
@@ -94,6 +97,7 @@ export default function ResultSummary({
       faultName: topFaultName,
       diagnosedAt: new Date().toISOString(),
       symptomCount,
+      symptomIds,
       candidates: sortedCandidates,
     });
   }, [
@@ -104,6 +108,7 @@ export default function ResultSummary({
     topFaultId,
     topFaultName,
     symptomCount,
+    symptomIds,
     items,
   ]);
 
@@ -472,12 +477,20 @@ export default function ResultSummary({
             />
           )}
 
+          <DiagnosisInsights
+            key={motor.id}
+            motor={motor}
+            symptomIds={symptomIds ?? [...new Set(items.flatMap(
+              (item) => (item.gejalaCocok ?? []).map((symptom) => symptom.id)
+            ))]}
+          />
+
           {/* TOMBOL FITUR LANJUTAN */}
           <div className="flex flex-wrap items-center gap-3">
             {candidates.length > 0 && (
               <Link
                 href={`/cost-estimation?motor=${encodeURIComponent(motor.id)}&fault=${encodeURIComponent(candidates[0].id)}`}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-brand-dark"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
               >
                 <Calculator size={17} />
                 Lihat Estimasi Biaya
@@ -488,7 +501,7 @@ export default function ResultSummary({
             {candidates.length > 0 && (
               <Link
                 href={`/bengkel?motor=${encodeURIComponent(motor.id)}&fault=${encodeURIComponent(candidates[0].id)}`}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-brand px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-peach"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-brand px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-peach"
               >
                 <MapPin size={17} />
                 Cari Bengkel

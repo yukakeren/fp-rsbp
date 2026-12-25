@@ -1,5 +1,6 @@
 
 import type { InsightSection } from "@/types/insights";
+import FailureRiskGraph from "./FailureRiskGraph";
 
 const labels: Record<string, string> = {
   kerusakanAwal: "Kerusakan Awal",
@@ -118,10 +119,10 @@ function Cell({
               className="flex items-center gap-2"
             >
               {index > 0 && (
-                <span className="text-orange-500">→</span>
+                <span className="text-brand-dark">→</span>
               )}
 
-              <span className="rounded-lg bg-orange-50 px-3 py-2">
+              <span className="rounded-lg bg-peach px-3 py-2">
                 {String(item)}
               </span>
             </div>
@@ -143,7 +144,7 @@ function Cell({
 
   if (typeof value === "object") {
     return (
-      <div className="space-y-1 rounded-lg bg-stone-50 p-3">
+      <div className="space-y-1 rounded-lg bg-sand p-3">
         {Object.entries(value).map(([key, item]) => (
           <div key={key}>
             <span className="font-semibold">
@@ -165,7 +166,7 @@ function Cell({
         href={value}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-orange-700 underline"
+        className="text-brand-dark underline"
       >
         Lihat referensi ↗
       </a>
@@ -188,7 +189,7 @@ function statusStyle(status: unknown) {
     case "Belum jatuh tempo":
       return "bg-emerald-100 text-emerald-700";
     default:
-      return "bg-stone-100 text-stone-600";
+      return "bg-stone-100 text-body";
   }
 }
 
@@ -214,7 +215,7 @@ function MaintenanceResults({
     },
     {
       label: "Belum dapat dinilai",
-      style: "bg-stone-100 text-stone-600",
+      style: "bg-stone-100 text-body",
     },
   ];
 
@@ -267,11 +268,11 @@ function MaintenanceResults({
         return (
           <article
             key={String(row.idJadwal || index)}
-            className="rounded-2xl border border-[#e8d5c3] bg-white p-5"
+            className="rounded-2xl border border-line bg-white p-5"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold text-orange-700">
+                <p className="text-xs font-semibold text-brand-dark">
                   {progress !== null
                     ? `PRIORITAS ${index + 1}`
                     : "BELUM DINILAI"}
@@ -363,8 +364,8 @@ function MaintenanceResults({
               />
             </div>
 
-            <div className="mt-4 rounded-xl bg-[#FFF0E0] p-4">
-              <p className="text-xs text-[#8C4B2E]">
+            <div className="mt-4 rounded-xl bg-sand p-4">
+              <p className="text-xs text-brand-dark">
                 Estimasi biaya part
               </p>
 
@@ -374,13 +375,13 @@ function MaintenanceResults({
                   : `${rupiah(row.estimasiMinimum)} – ${rupiah(row.estimasiMaksimum)}`}
               </p>
 
-              <p className="mt-1 text-xs text-stone-600">
+              <p className="mt-1 text-xs text-body">
                 {String(row.keteranganBiaya)}
               </p>
             </div>
 
-            <details className="mt-4 border-t border-stone-100 pt-3">
-              <summary className="cursor-pointer text-sm font-semibold text-orange-700">
+            <details className="mt-4 border-t border-line pt-3">
+              <summary className="cursor-pointer text-sm font-semibold text-brand-dark">
                 Lihat detail part dan referensi
               </summary>
 
@@ -405,7 +406,7 @@ function Metric({
   value: string;
 }) {
   return (
-    <div className="rounded-xl bg-stone-50 p-3">
+    <div className="rounded-xl bg-sand p-3">
       <p className="text-xs text-stone-500">{label}</p>
       <p className="mt-1 text-sm font-semibold">{value}</p>
     </div>
@@ -424,16 +425,16 @@ function ResultTable({
   ];
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-[#e8d5c3]">
+    <div className="overflow-x-auto rounded-xl border border-line">
       <table className="w-full text-left text-sm">
-        <thead className="bg-[#FFF0E0] text-[#8C4B2E]">
+        <thead className="bg-sand text-ink">
           <tr>
-            <th className="p-4">No.</th>
+            <th className="px-4 py-3">No.</th>
 
             {columns.map((column) => (
               <th
                 key={column}
-                className="min-w-28 p-4 font-semibold"
+                className="min-w-28 px-4 py-3 font-semibold"
               >
                 {labels[column] || column}
               </th>
@@ -445,14 +446,14 @@ function ResultTable({
           {section.rows.map((row, index) => (
             <tr
               key={index}
-              className="border-b border-stone-100 align-top last:border-0 hover:bg-orange-50/40"
+              className="border-b border-line align-top last:border-0 hover:bg-sand"
             >
-              <td className="p-4 font-semibold text-orange-700">
+              <td className="px-4 py-3 tabular-nums text-body">
                 {index + 1}
               </td>
 
               {columns.map((column) => (
-                <td key={column} className="p-4">
+                <td key={column} className="px-4 py-3">
                   <Cell
                     value={row[column]}
                     field={column}
@@ -477,22 +478,24 @@ export default function InsightResults({
       {sections.map((section) => (
         <section
           key={section.id}
-          className="rounded-3xl border border-[#e8d5c3] bg-white p-5 sm:p-6"
+          className="rounded-xl border border-line bg-white p-5 sm:p-6"
         >
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-lg font-bold">
-              {section.id} — {section.title}
+              {section.id === "Q01" ? "Q01.1" : section.id} — {section.title}
             </h3>
 
-            <span className="rounded-full bg-[#FFF0E0] px-3 py-1 text-xs font-semibold text-[#8C4B2E]">
+            <span className="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-brand-dark">
               {section.rows.length} hasil
             </span>
           </div>
 
           {!section.rows.length ? (
-            <p className="rounded-xl bg-stone-50 p-5 text-sm text-stone-500">
+            <p className="rounded-xl bg-sand p-5 text-sm text-stone-500">
               Tidak ada hasil untuk parameter ini.
             </p>
+          ) : section.id === "Q01.2" ? (
+            <FailureRiskGraph rows={section.rows} />
           ) : section.id === "Q08" ? (
             <MaintenanceResults section={section} />
           ) : (

@@ -34,7 +34,7 @@ interface WorkshopFiltersProps {
 }
 
 const selectClass =
-  "w-full min-w-0 rounded-full border border-line bg-cream px-3 py-2.5 text-xs text-ink outline-none transition focus:border-brand sm:text-sm disabled:cursor-not-allowed disabled:opacity-50";
+  "w-full min-w-0 rounded-lg border border-line bg-cream px-3 py-2.5 text-xs text-ink outline-none transition focus:border-brand sm:text-sm disabled:cursor-not-allowed disabled:opacity-50";
 
 export default function WorkshopFilters({
   filters,
@@ -118,7 +118,7 @@ export default function WorkshopFilters({
           type="button"
           onClick={onRequestLocation}
           disabled={locating}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-brand px-3 py-2 text-xs font-semibold text-ink transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {locating ? (
             <LoaderCircle
@@ -167,7 +167,7 @@ export default function WorkshopFilters({
             updateFilter("search", event.target.value)
           }
           placeholder="Cari nama atau alamat bengkel"
-          className="w-full rounded-full border border-line bg-cream py-3 pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-body/70 focus:border-brand"
+          className="w-full rounded-lg border border-line bg-cream py-3 pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-body/70 focus:border-brand"
         />
       </div>
 

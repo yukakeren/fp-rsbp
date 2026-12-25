@@ -8,11 +8,11 @@ type Props = {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+  "inline-flex items-center justify-center gap-2 min-h-11 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 const variants = {
   primary: "bg-brand text-white hover:bg-brand-dark",
-  outline: "border border-brand bg-white text-brand hover:bg-peach/60",
+  outline: "border border-control bg-card text-ink hover:bg-sand",
 };
 
 export default function ButtonLink({

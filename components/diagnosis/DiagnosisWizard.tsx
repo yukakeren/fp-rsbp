@@ -12,7 +12,6 @@ import {
   LoaderCircle,
   AlertCircle,
   ArrowLeft,
-  Info,
 } from "lucide-react";
 
 import Stepper from "./Stepper";
@@ -241,6 +240,7 @@ export default function DiagnosisWizard() {
           <ResultSummary
             motor={savedMotor}
             symptomCount={session.symptomCount}
+            symptomIds={Array.isArray(session.symptomIds) ? session.symptomIds : undefined}
             items={session.candidates}
             onRestart={handleNewDiagnosis}
             onBack={handleBackToOverview}
@@ -298,39 +298,13 @@ export default function DiagnosisWizard() {
         )}
 
         <header className="mb-8">
-          <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-            {session
-              ? "Mulai Diagnosis Baru"
-              : "Ayo Diagnosis Motormu"}
+          <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+            {session ? "Diagnosis baru" : "Diagnosis motor"}
           </h1>
-
-          <p className="mt-3 text-base leading-relaxed text-body">
-            Pilih model motormu untuk memulai
-            proses identifikasi kemungkinan
-            kerusakan.
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-body">
+            Pilih model dan jawab pertanyaan tentang gejala yang kamu alami.
           </p>
         </header>
-
-        {session && (
-          <div className="flex items-start gap-3 rounded-xl border border-line bg-sand p-4">
-            <Info
-              size={20}
-              className="shrink-0 text-brand-dark"
-            />
-
-            <div>
-              <p className="text-sm font-semibold text-ink">
-                Diagnosis Baru
-              </p>
-
-              <p className="mt-1 text-sm text-body">
-                Hasil diagnosis sebelumnya tetap
-                tersimpan sampai diagnosis baru
-                menghasilkan kandidat kerusakan.
-              </p>
-            </div>
-          </div>
-        )}
 
         <Stepper currentStep={1} />
 
@@ -345,10 +319,20 @@ export default function DiagnosisWizard() {
         )}
 
         {motors.length > 0 ? (
-          <MotorPicker
-            motors={motors}
-            onSelect={handleSelectMotor}
-          />
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
+            <MotorPicker motors={motors} onSelect={handleSelectMotor} />
+            <aside className="rounded-xl border border-line bg-sand p-5">
+              <h2 className="font-bold text-ink">Sebelum mulai</h2>
+              <p className="mt-2 text-sm leading-relaxed text-body">
+                Pilih model yang sesuai dengan motormu. Jika ragu tentang suatu gejala, pilih <strong>Tidak yakin</strong>.
+              </p>
+              {session && (
+                <p className="mt-3 border-t border-line pt-3 text-sm leading-relaxed text-body">
+                  Hasil sebelumnya tersimpan sampai diagnosis baru menghasilkan kandidat kerusakan.
+                </p>
+              )}
+            </aside>
+          </div>
         ) : (
           <section className="rounded-2xl border border-line bg-card p-6">
             <p className="text-sm text-body">

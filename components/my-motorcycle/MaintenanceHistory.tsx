@@ -88,7 +88,7 @@ export default function MaintenanceHistory({
           type="button"
           disabled={!canAdd}
           onClick={onAdd}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-bold text-ink transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Plus className="h-4 w-4" />
           Tambah Riwayat

@@ -53,7 +53,7 @@ export default function WorkshopCard({ workshop, services, selected, onSelect, c
           <p className="mt-1 text-[11px] text-body">Tarif jasa simulasi</p>
         </div>
         <button type="button" aria-pressed={selected} onClick={onSelect}
-          className={`flex shrink-0 items-center gap-1 rounded-full border border-brand px-4 py-2 text-xs font-semibold transition ${selected ? "bg-brand text-ink hover:bg-brand-dark" : "text-brand-dark hover:bg-peach"}`}>
+          className={`flex shrink-0 items-center gap-1 rounded-full border border-brand px-4 py-2 text-xs font-semibold transition ${selected ? "bg-brand text-white hover:bg-brand-dark" : "text-brand-dark hover:bg-peach"}`}>
           Lihat Detail <ChevronRight size={14} />
         </button>
       </div>

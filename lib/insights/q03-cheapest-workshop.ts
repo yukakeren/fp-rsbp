@@ -12,8 +12,9 @@ MATCH (k)-[:DIPERBAIKI_DENGAN]->(t:HondaCareData:Tindakan)
       (p:HondaCareData:SukuCadang)-[:KOMPATIBEL_DENGAN]->(m)
 WITH k, m, t, kota,
      min(p.harga_referensi * req.jumlah) AS partTermurah
-MATCH (b:HondaCareData:Bengkel {kota: kota})
+MATCH (b:HondaCareData:Bengkel)
       -[s:MENYEDIAKAN]->(t)
+WHERE toLower(b.kota) = toLower(kota)
 WITH k, t, b, s, partTermurah,
      CASE m.id
        WHEN 'M01' THEN s.biaya_jasa_m01

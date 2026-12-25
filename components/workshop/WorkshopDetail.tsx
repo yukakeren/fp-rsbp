@@ -44,20 +44,20 @@ function WorkshopIllustration() {
         width="600"
         height="210"
         rx="20"
-        fill="#F6E3C9"
+        fill="var(--color-sand)"
       />
 
       <circle
         cx="520"
         cy="42"
         r="24"
-        fill="#FDE3C8"
+        fill="var(--color-peach)"
       />
 
       {/* Ground */}
       <path
         d="M0 183 H600 V210 H0 Z"
-        fill="#EBD0AA"
+        fill="var(--color-line)"
       />
 
       {/* Workshop Building */}
@@ -67,13 +67,13 @@ function WorkshopIllustration() {
         width="400"
         height="118"
         rx="5"
-        fill="#FFF8EF"
+        fill="var(--color-card)"
       />
 
       {/* Roof */}
       <path
         d="M80 65 L300 15 L520 65 Z"
-        fill="#F47B20"
+        fill="var(--color-brand)"
       />
 
       {/* Sign */}
@@ -83,7 +83,7 @@ function WorkshopIllustration() {
         width="170"
         height="30"
         rx="7"
-        fill="#FFF8EF"
+        fill="var(--color-card)"
       />
 
       <text
@@ -92,7 +92,7 @@ function WorkshopIllustration() {
         textAnchor="middle"
         fontSize="14"
         fontWeight="bold"
-        fill="#1F1F1F"
+        fill="var(--color-ink)"
       >
         MOTOR WORKSHOP
       </text>
@@ -104,7 +104,7 @@ function WorkshopIllustration() {
         width="235"
         height="95"
         rx="4"
-        fill="#6B5B4D"
+        fill="var(--color-body)"
       />
 
       <rect
@@ -112,7 +112,7 @@ function WorkshopIllustration() {
         y="98"
         width="215"
         height="85"
-        fill="#D7C1A8"
+        fill="var(--color-control)"
       />
 
       {/* Windows */}
@@ -122,12 +122,12 @@ function WorkshopIllustration() {
         width="85"
         height="45"
         rx="5"
-        fill="#FDE3C8"
+        fill="var(--color-peach)"
       />
 
       <path
         d="M432 90 V135 M390 112 H475"
-        stroke="#6B5B4D"
+        stroke="var(--color-body)"
         strokeWidth="3"
       />
 
@@ -136,34 +136,34 @@ function WorkshopIllustration() {
         cx="180"
         cy="166"
         r="19"
-        fill="#292929"
+        fill="var(--color-ink)"
       />
 
       <circle
         cx="180"
         cy="166"
         r="8"
-        fill="#D7C1A8"
+        fill="var(--color-control)"
       />
 
       <circle
         cx="285"
         cy="166"
         r="19"
-        fill="#292929"
+        fill="var(--color-ink)"
       />
 
       <circle
         cx="285"
         cy="166"
         r="8"
-        fill="#D7C1A8"
+        fill="var(--color-control)"
       />
 
       {/* Motorcycle Body */}
       <path
         d="M180 151 L210 126 L251 129 L270 150 L285 151 L275 165 L212 165 Z"
-        fill="#F47B20"
+        fill="var(--color-brand)"
       />
 
       <rect
@@ -172,13 +172,13 @@ function WorkshopIllustration() {
         width="49"
         height="11"
         rx="5"
-        fill="#292929"
+        fill="var(--color-ink)"
       />
 
       <path
         d="M271 148 L260 113 L275 108"
         fill="none"
-        stroke="#292929"
+        stroke="var(--color-ink)"
         strokeWidth="5"
         strokeLinecap="round"
       />
@@ -190,12 +190,12 @@ function WorkshopIllustration() {
         width="65"
         height="38"
         rx="4"
-        fill="#F47B20"
+        fill="var(--color-brand)"
       />
 
       <path
         d="M408 157 H453 M408 170 H453"
-        stroke="#FFF8EF"
+        stroke="var(--color-card)"
         strokeWidth="3"
         strokeLinecap="round"
       />
@@ -427,7 +427,7 @@ export default function WorkshopDetail({
         href={getDirectionsUrl(workshop)}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-ink transition hover:bg-brand-dark"
+        className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
       >
         <Navigation size={17} />
 

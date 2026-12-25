@@ -109,10 +109,10 @@ export default function SymptomFlow({
       : 0;
 
   // Mengambil gejala dengan jawaban Ya
-  const yesIds = questions
+  const yesIds = useMemo(() => questions
     .filter((item) => answers[item.id] === "ya")
     .map((item) => item.id)
-    .sort();
+    .sort(), [answers, questions]);
 
   const symptomKey = yesIds.join(",");
   const requestKey = `${motor.id}:${symptomKey}:${retry}`;
@@ -346,6 +346,7 @@ export default function SymptomFlow({
       <ResultSummary
         motor={motor}
         symptomCount={yesIds.length}
+        symptomIds={yesIds}
         items={items}
         loading={loading}
         error={error}
@@ -367,7 +368,7 @@ export default function SymptomFlow({
       {/* Header halaman Troubleshooting */}
       <header className="mb-8">
         <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-          Ayo Diagnosis Motormu
+          Identifikasi gejala
         </h1>
 
         <p className="mt-3 text-base leading-relaxed text-body">
@@ -384,7 +385,7 @@ export default function SymptomFlow({
       <div
         className="
           grid items-start gap-6
-          lg:grid-cols-[minmax(0,1fr)_380px]
+          lg:grid-cols-[minmax(0,1fr)_20rem]
         "
       >
 
@@ -395,6 +396,27 @@ export default function SymptomFlow({
           <SelectedMotorCard
             motor={motor}
             onChangeMotor={handleChangeMotor}
+          />
+
+          {/* Pertanyaan diagnosis */}
+          <QuestionCard
+            index={index}
+            total={total}
+            kategori={currentQuestion.kategori}
+            pertanyaan={
+              currentQuestion.kategori ===
+              "Kode diagnostik"
+                ? `Apakah motormu menunjukkan ${currentQuestion.nama}?`
+                : `Apakah motormu mengalami gejala berikut: ${currentQuestion.nama}?`
+            }
+            petunjuk={currentQuestion.deskripsi}
+            jawaban={answers[currentQuestion.id]}
+            percent={percent}
+            isLast={index === total - 1}
+            onAnswer={handleAnswer}
+            onPrev={handlePrevious}
+            onNext={handleNext}
+            nextLoading={loading}
           />
 
           {/* Pilihan kode diagnostik MIL */}
@@ -425,27 +447,6 @@ export default function SymptomFlow({
               </p>
             </div>
           </label>
-
-          {/* Pertanyaan diagnosis */}
-          <QuestionCard
-            index={index}
-            total={total}
-            kategori={currentQuestion.kategori}
-            pertanyaan={
-              currentQuestion.kategori ===
-              "Kode diagnostik"
-                ? `Apakah motormu menunjukkan ${currentQuestion.nama}?`
-                : `Apakah motormu mengalami gejala berikut: ${currentQuestion.nama}?`
-            }
-            petunjuk={currentQuestion.deskripsi}
-            jawaban={answers[currentQuestion.id]}
-            percent={percent}
-            isLast={index === total - 1}
-            onAnswer={handleAnswer}
-            onPrev={handlePrevious}
-            onNext={handleNext}
-            nextLoading={loading}
-          />
 
           {/* Q07 — prioritas pertanyaan pembeda */}
           {index < total - 1 && (

@@ -32,7 +32,7 @@ export default function CostSummary({ action, workshop, option, motorId, faultId
         </p>
       </div>
       <Link href={`/bengkel?${params.toString()}`}
-        className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-brand-dark">
+        className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark">
         <MapPin size={17} /> Cari Bengkel
       </Link>
       <p className="mt-2 text-center text-xs leading-relaxed text-body">

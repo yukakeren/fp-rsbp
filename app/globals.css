@@ -1,21 +1,29 @@
 @import "tailwindcss";
 
-/* Token tema MotorCare (Tailwind v4). Dipakai sebagai bg-cream, text-brand, border-line, dst. */
+/* Existing token names are shared by the application screens. */
 @theme inline {
-  --color-cream: #fbf3e6;
-  --color-sand: #f6e3c9;
-  --color-peach: #fde3c8;
-  --color-card: #fff8ef;
-  --color-line: #f5dec3;
-  --color-brand: #f47b20;
-  --color-brand-dark: #d9650f;
-  --color-ink: #1f1f1f;
-  --color-body: #6b5b4d;
-  --color-leaf: #5e8c4a;
+  --color-cream: #ffffff;
+  --color-sand: #f4f6fa;
+  --color-peach: #edf3ff;
+  --color-card: #ffffff;
+  --color-line: #dbe2ec;
+  --color-control: #8593a8;
+  --color-brand: #2854b8;
+  --color-brand-dark: #1c3e91;
+  --color-ink: #152338;
+  --color-body: #49566b;
+  --color-leaf: #287052;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-hand: var(--font-caveat), cursive;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@layer base {
+  :where(a, button, input, select, summary, textarea):focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
 }

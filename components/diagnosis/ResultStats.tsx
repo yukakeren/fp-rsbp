@@ -60,8 +60,8 @@ export default function ResultStats({
         ? `${highestPercentage}% Kecocokan`
         : "Belum ada kecocokan",
       icon: Target,
-      color: "text-leaf",
-      background: "bg-[#E5EEDB]",
+      color: "text-brand-dark",
+      background: "bg-peach",
     },
     {
       label: "Status Keseluruhan",
@@ -69,7 +69,7 @@ export default function ResultStats({
       description: "Hasil diagnosis awal",
       icon: ShieldAlert,
       color: "text-amber-700",
-      background: "bg-[#FCE8C8]",
+      background: "bg-amber-50",
     },
   ];
 
@@ -81,7 +81,7 @@ export default function ResultStats({
         return (
           <article
             key={stat.label}
-            className="rounded-2xl border border-line bg-card p-5 shadow-sm"
+            className="rounded-xl border border-line bg-card p-5"
           >
             <div className="flex items-center gap-3">
               <div

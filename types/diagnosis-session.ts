@@ -12,5 +12,6 @@ export interface DiagnosisSession {
 
   // Data hasil diagnosis lengkap
   symptomCount?: number;
+  symptomIds?: string[];
   candidates?: KandidatKerusakan[];
 }

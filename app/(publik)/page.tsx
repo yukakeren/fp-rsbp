@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 
 export default function DiagnosisPage() {
   return (
-    <main className="min-h-screen bg-cream">
-      <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+    <div className="bg-cream">
+      <div className="mx-auto w-full max-w-[1200px] px-5 py-8 md:px-8 lg:py-12">
         <Suspense
           fallback={
             <div className="flex min-h-64 flex-col items-center justify-center gap-4 rounded-2xl border border-line bg-card p-8">
@@ -32,6 +32,6 @@ export default function DiagnosisPage() {
           <DiagnosisWizard />
         </Suspense>
       </div>
-    </main>
+    </div>
   );
 }

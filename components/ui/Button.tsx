@@ -9,9 +9,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand text-ink hover:bg-brand-dark",
+    "bg-brand text-white hover:bg-brand-dark",
   outline:
-    "border border-brand bg-transparent text-ink hover:bg-peach",
+    "border border-control bg-card text-ink hover:bg-sand",
   soft:
     "bg-sand text-ink hover:bg-peach",
   ghost:
@@ -30,7 +30,7 @@ export default function Button({
       type={type}
       className={`
         inline-flex items-center justify-center gap-2
-        rounded-full px-6 py-3
+        min-h-11 rounded-lg px-4 py-2.5
         text-sm font-semibold
         transition-colors duration-200
         focus-visible:outline-2

@@ -431,7 +431,7 @@ export default function MyMotorcycle() {
                 onClick={() =>
                   setShowProfileModal(true)
                 }
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 font-bold text-ink transition hover:bg-brand-dark"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 font-bold text-white transition hover:bg-brand-dark"
               >
                 <Plus className="h-5 w-5" />
                 Tambah Profil Motor

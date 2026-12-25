@@ -7,9 +7,10 @@ import { useFeatureInsight } from "@/lib/use-feature-insight";
 interface Props {
   motorId: string;
   modelName: string;
+  showDiagnosisLink?: boolean;
 }
 
-export default function ComponentConnections({ motorId, modelName }: Props) {
+export default function ComponentConnections({ motorId, modelName, showDiagnosisLink = true }: Props) {
   const { rows, loading, error, retry } = useFeatureInsight("Q05", motorId);
   const sameDegree = rows.length > 1 && rows.every(row => row.nilaiCentrality === rows[0].nilaiCentrality);
   return (
@@ -63,9 +64,11 @@ export default function ComponentConnections({ motorId, modelName }: Props) {
         )}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
           <p className="max-w-xl text-xs leading-relaxed text-body">Jumlah keterkaitan berasal dari Knowledge Graph, bukan peluang kerusakan, tingkat keausan, atau prioritas servis.</p>
-          <Link href={`/diagnosis?motor=${encodeURIComponent(motorId)}`} className="inline-flex items-center gap-1 rounded-full border border-brand px-4 py-2 text-xs font-semibold text-brand-dark hover:bg-peach">
-            Mulai Diagnosis <ChevronRight size={15} />
-          </Link>
+          {showDiagnosisLink && (
+            <Link href={`/diagnosis?motor=${encodeURIComponent(motorId)}`} className="inline-flex items-center gap-1 rounded-full border border-brand px-4 py-2 text-xs font-semibold text-brand-dark hover:bg-peach">
+              Mulai Diagnosis <ChevronRight size={15} />
+            </Link>
+          )}
         </div>
       </div>
     </section>
